@@ -2,6 +2,12 @@
 
 What changed in each release. Newest first.
 
+## 0.2.0 (2026-12-25)
+
+- A drop-down shows what the highlight covers and lets you choose: 1 to 3 words, a phrase, a line or a sentence.
+- Long lines are taken in even parts of at most 12 words. Change the number in the settings, or turn it off in the drop-down.
+- The speed is shown next to its buttons.
+
 ## 0.1.0 (2026-12-25)
 
 First release.

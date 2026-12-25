@@ -1,6 +1,6 @@
 {
   "name": "obsidian-read-faster",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Read Faster for Obsidian: a moving highlight that sets your reading pace, over notes and books.",
   "scripts": {

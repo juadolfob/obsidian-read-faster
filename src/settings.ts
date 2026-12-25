@@ -8,6 +8,8 @@ export interface PaceSettings {
   mode: Mode;
   /** Words in "words" mode, 1 to 3. */
   wordCount: number;
+  /** In "line" mode, a line with more words than this is taken in even parts. 0: no limit. */
+  maxLine: number;
   rampUp: boolean;
   /** Where the highlight rests on the screen: 0 is the top, 1 the bottom. */
   anchor: number;
@@ -21,6 +23,7 @@ export const DEFAULT_SETTINGS: PaceSettings = {
   wpm: 300,
   mode: "line",
   wordCount: 2,
+  maxLine: 12,
   rampUp: false,
   anchor: 0.35,
   stopOnObjects: true,
@@ -43,6 +46,7 @@ export function cleanSettings(raw: unknown, defaults: PaceSettings = DEFAULT_SET
     wpm: clampWpm(num(r.wpm, 0, 1e6, defaults.wpm)),
     mode: MODES.includes(r.mode as Mode) ? (r.mode as Mode) : defaults.mode,
     wordCount: Math.round(num(r.wordCount, 1, 3, defaults.wordCount)),
+    maxLine: Math.round(num(r.maxLine, 0, 30, defaults.maxLine)),
     rampUp: bool(r.rampUp, defaults.rampUp),
     anchor: num(r.anchor, 0.1, 0.8, defaults.anchor),
     stopOnObjects: bool(r.stopOnObjects, defaults.stopOnObjects),

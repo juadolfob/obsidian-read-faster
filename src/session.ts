@@ -1,11 +1,12 @@
 // One pacing session over a note or a book: the word map, the moving highlight, the timer and the controls.
 import { Controls } from "./controls.ts";
-import { timingFrom } from "./settings.ts";
+import type { Cover } from "./controls.ts";
+import { DEFAULT_SETTINGS, timingFrom } from "./settings.ts";
 import type { PaceSettings } from "./settings.ts";
 import { clampWpm, minutesLeft, rangeMs } from "./timing.ts";
 import type { Timing } from "./timing.ts";
 import type { Surface } from "./surface.ts";
-import { MODES, backSentence, forwardSentence, lineBoxes, lineEndIndex, unitEnd } from "./units.ts";
+import { backSentence, forwardSentence, lineBoxes, lineEndIndex, unitEnd } from "./units.ts";
 import type { Mode, Rect } from "./units.ts";
 import { ScreenAwake } from "./wakelock.ts";
 import { WordMap, buildWordMap } from "./wordmap.ts";
@@ -17,6 +18,7 @@ const BOOK_INTERACTIVE = "a[href], button, input, textarea, select, summary, aud
 export interface Host {
   settings: PaceSettings;
   save(): void;
+  openSettings(): void;
   /** The session ended (closed, or the note went away). */
   ended(session: PaceSession): void;
 }
@@ -58,11 +60,13 @@ export class PaceSession {
         forward: () => this.forward(),
         setWpm: (n) => this.setWpm(n),
         nudgeWpm: (n) => this.setWpm(this.host.settings.wpm + n),
-        cycleMode: () => this.cycleMode(),
+        cover: (mode, words) => this.setCover(mode, words),
+        toggleLimit: () => this.toggleLimit(),
+        moreSettings: () => { this.pause(); this.host.openSettings(); },
         close: () => this.close(),
       },
       host.settings.wpm,
-      host.settings.mode,
+      this.cover(),
     );
     this.controls.el.toggleClass("rf-docked", surface.isBook);
     this.undo.push(() => this.controls.destroy());
@@ -192,6 +196,7 @@ export class PaceSession {
     return {
       count: this.host.settings.wordCount,
       maxPhrase: 6,
+      maxLine: this.host.settings.maxLine,
       lineEnd: (i: number) => lineEndIndex(this.map.words, i, (k) => this.rect(k)),
     };
   }
@@ -356,15 +361,30 @@ export class PaceSession {
   /** The settings changed from outside (the settings tab). */
   refresh() {
     this.controls.setWpm(this.host.settings.wpm);
-    this.controls.setMode(this.host.settings.mode);
+    this.controls.setCover(this.cover());
     this.fit();
     this.rebuild();
   }
 
-  cycleMode() {
+  private cover(): Cover {
     const s = this.host.settings;
-    s.mode = MODES[(MODES.indexOf(s.mode) + 1) % MODES.length] as Mode;
-    this.controls.setMode(s.mode);
+    return { mode: s.mode, words: s.wordCount, maxLine: s.maxLine };
+  }
+
+  /** Change what the highlight covers, from the drop-down. */
+  private setCover(mode: Mode, words?: number) {
+    this.host.settings.mode = mode;
+    if (words) this.host.settings.wordCount = words;
+    this.coverChanged();
+  }
+
+  private toggleLimit() {
+    this.host.settings.maxLine = this.host.settings.maxLine ? 0 : DEFAULT_SETTINGS.maxLine;
+    this.coverChanged();
+  }
+
+  private coverChanged() {
+    this.controls.setCover(this.cover());
     this.host.save();
     this.show(true, true);
     if (this.playing) this.restartClock();
@@ -468,7 +488,7 @@ export class PaceSession {
     const t = ev.target as HTMLElement | null;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     const box = this.surface.view.containerEl;
-    if (this.surface.busy || !box.isShown() || box.closest(".workspace-leaf")?.classList.contains("mod-active") === false) return;
+    if (this.controls.menuOpen || this.surface.busy || !box.isShown() || box.closest(".workspace-leaf")?.classList.contains("mod-active") === false) return;
     switch (ev.key) {
       case " ":
         this.toggle();

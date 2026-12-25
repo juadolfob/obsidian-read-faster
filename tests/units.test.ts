@@ -1,13 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { backSentence, firstWordBelow, forwardSentence, lineBoxes, lineEndIndex, sameLine, scrollTarget, sentenceEnd, sentenceStart, unitEnd, wordRect } from "../src/units.ts";
+import { backSentence, firstWordBelow, forwardSentence, lineBoxes, lineEndIndex, partOfLine, sameLine, scrollTarget, sentenceEnd, sentenceStart, unitEnd, wordRect } from "../src/units.ts";
 import { describeRun, objectWord, tokenizeRun } from "../src/words.ts";
 import type { WordInfo } from "../src/words.ts";
 import type { Rect } from "../src/units.ts";
 
 const text = "One two three. Four five, six seven eight nine ten eleven. Twelve";
 const words = describeRun(tokenizeRun([text]), "paragraph");
-const opts = { count: 2, maxPhrase: 4, lineEnd: (i: number) => i };
+const opts = { count: 2, maxPhrase: 4, maxLine: 0, lineEnd: (i: number) => i };
 
 test("sentence start and end", () => {
   assert.equal(sentenceStart(words, 0), 0);
@@ -116,4 +116,24 @@ test("a big first letter does not swallow the lines beside it", () => {
   assert.equal(lineEndIndex(words, 0, (k) => rects[k]), 2);
   assert.equal(lineEndIndex(words, 3, (k) => rects[k]), 3);
   assert.deepEqual(lineBoxes(rects.slice(0, 3)), [edges(0, 102, 140, 122)]);
+});
+
+test("a long line is taken in even parts, and a comma near the cut is preferred", () => {
+  const plain = (n: number, commas: number[] = []) => Array.from({ length: n }, (_, i) => ({ clauseEnd: commas.includes(i) })) as unknown as WordInfo[];
+  const parts = (words: WordInfo[], max: number) => {
+    const out: number[] = [];
+    for (let i = 0; i < words.length; ) { const e = partOfLine(words, i, words.length - 1, max); out.push(e - i + 1); i = e + 1; }
+    return out;
+  };
+  assert.deepEqual(parts(plain(12), 12), [12]);
+  assert.deepEqual(parts(plain(18), 12), [9, 9]);
+  assert.deepEqual(parts(plain(25), 12), [9, 8, 8]);
+  assert.deepEqual(parts(plain(18), 0), [18]);
+  assert.deepEqual(parts(plain(18, [10]), 12), [11, 7]);   // the comma after word 11
+  assert.deepEqual(parts(plain(18, [3]), 12), [9, 9]);     // too far from the middle to matter
+  for (let n = 1; n < 60; n++) for (const max of [5, 8, 12]) {
+    const p = parts(plain(n, [4, 9, 17, 30]), max);
+    assert.equal(p.reduce((a, b) => a + b, 0), n);
+    assert.ok(Math.max(...p) <= max, `${n} ${max}: ${p}`);
+  }
 });

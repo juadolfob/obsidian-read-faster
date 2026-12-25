@@ -18,13 +18,17 @@
 .rf-main { display: flex; align-items: center; gap: 6px; order: 1; }
 .rf-speed { display: flex; align-items: center; gap: 6px; flex: 1 1 180px; order: 2; min-width: 140px; }
 .rf-info { display: flex; align-items: center; gap: 8px; order: 3; margin-left: auto; font-size: var(--font-ui-small); color: var(--text-muted); }
-.rf-wpm { font-weight: 600; color: var(--text-normal); font-variant-numeric: tabular-nums; min-width: 6ch; text-align: right; }
+.rf-wpm { font-weight: 600; font-size: var(--font-ui-small); color: var(--text-normal); font-variant-numeric: tabular-nums; min-width: 8ch; white-space: nowrap; }
 .rf-slider { flex: 1; min-width: 0; margin: 0; }
 .rf-bar .rf-btn { display: inline-flex; background: var(--background-modifier-hover); color: var(--text-normal); border: 0; align-items: center; justify-content: center; min-width: 34px; height: 34px; padding: 0 8px; box-shadow: none; }
 .rf-btn svg { width: 18px; height: 18px; }
 .rf-bar .rf-play { background: var(--interactive-accent); color: var(--text-on-accent); min-width: 44px; }
-.rf-mode { font-size: var(--font-ui-smaller); }
-.rf-bar .rf-close, .rf-bar .rf-mode { background: transparent; }
+/* What the highlight covers: a drop-down that shows the choice */
+.rf-bar .rf-mode { gap: 6px; font-size: var(--font-ui-small); font-weight: 500; }
+.rf-mode span { display: inline-flex; }
+.rf-bar .rf-mode-icon svg { width: 15px; height: 15px; opacity: 0.8; }
+.rf-bar .rf-mode-arrow svg { width: 14px; height: 14px; opacity: 0.7; }
+.rf-bar .rf-close { background: transparent; }
 
 /* In a book the controls have a strip of their own under the page */
 .rf-bar.rf-docked { position: relative; bottom: auto; box-shadow: none; }
@@ -32,7 +36,7 @@
 
 body.is-mobile .rf-bar { flex-direction: column; align-items: stretch; gap: 10px; padding-top: 12px; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
 body.is-mobile .rf-info { order: 1; margin-left: 0; justify-content: space-between; font-size: var(--font-ui-medium); }
-body.is-mobile .rf-wpm { order: 0; text-align: left; font-size: var(--font-ui-large); }
+body.is-mobile .rf-wpm { font-size: var(--font-ui-medium); }
 body.is-mobile .rf-left { margin-right: auto; }
 body.is-mobile .rf-speed { order: 2; flex: none; gap: 10px; }
 body.is-mobile .rf-main { order: 3; justify-content: center; gap: 18px; }
@@ -41,7 +45,9 @@ body.is-mobile .rf-btn svg { width: 24px; height: 24px; }
 body.is-mobile .rf-bar .rf-play { min-width: 84px; height: 64px; border-radius: 32px; }
 body.is-mobile .rf-play svg { width: 30px; height: 30px; }
 body.is-mobile .rf-step { min-width: 48px; height: 48px; }
-body.is-mobile .rf-mode, body.is-mobile .rf-close { min-width: 48px; height: 44px; font-size: var(--font-ui-small); }
+body.is-mobile .rf-bar .rf-mode, body.is-mobile .rf-bar .rf-close { min-width: 48px; height: 44px; font-size: var(--font-ui-small); }
+body.is-mobile .rf-bar .rf-mode { padding: 0 14px; }
+body.is-mobile .rf-bar .rf-mode-icon svg, body.is-mobile .rf-bar .rf-mode-arrow svg { width: 18px; height: 18px; }
 body.is-mobile .rf-slider { height: 36px; }
 body.is-mobile .rf-slider::-webkit-slider-thumb { width: 28px; height: 28px; }
 
@@ -63,8 +69,10 @@ body.is-mobile .rf-bar.rf-docked { flex-flow: row nowrap; align-items: center; g
 body.is-mobile .rf-docked .rf-main { order: 1; gap: 2px; }
 body.is-mobile .rf-docked .rf-speed { order: 2; flex: none; min-width: 0; gap: 0; margin-left: auto; }
 body.is-mobile .rf-docked .rf-slider, body.is-mobile .rf-docked .rf-left { display: none; }
-body.is-mobile .rf-docked .rf-info { order: 3; flex: none; gap: 0; margin-left: 0; font-size: var(--font-ui-small); }
-body.is-mobile .rf-docked .rf-wpm { font-size: var(--font-ui-small); min-width: 0; white-space: nowrap; }
+body.is-mobile .rf-docked .rf-info { order: 3; flex: none; gap: 4px; margin-left: 0; font-size: var(--font-ui-small); }
+body.is-mobile .rf-docked .rf-wpm { order: 1; min-width: 0; padding: 0 4px; font-size: var(--font-ui-small); }
+body.is-mobile .rf-docked .rf-plus { order: 2; }
+body.is-mobile .rf-docked .rf-mode-text, body.is-mobile .rf-docked .rf-mode-arrow { display: none; }
 body.is-mobile .rf-bar.rf-docked .rf-btn { min-width: 40px; height: 44px; padding: 0 6px; border-radius: 22px; }
 body.is-mobile .rf-bar.rf-docked .rf-play { min-width: 56px; }
 body.is-mobile .rf-docked .rf-btn svg { width: 20px; height: 20px; }

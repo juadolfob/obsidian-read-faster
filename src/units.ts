@@ -18,6 +18,8 @@ export interface UnitOptions {
   maxPhrase: number;
   /** Last word of the line that word `i` starts (inclusive). */
   lineEnd: (i: number) => number;
+  /** A line with more words than this is taken in even parts. 0: never. */
+  maxLine: number;
 }
 
 /** First word of the sentence that contains word `i`. */
@@ -48,6 +50,20 @@ export function forwardSentence(words: WordInfo[], i: number): number {
   return Math.min(sentenceEnd(words, i) + 1, words.length - 1);
 }
 
+/**
+ * Where to stop in a line that is too long to take in at once. The rest of the line is shared out evenly (18 words with a
+ * limit of 12 become 9 and 9, not 12 and 6), and a comma close to the cut is a better place than the cut itself.
+ */
+export function partOfLine(words: WordInfo[], i: number, end: number, max: number): number {
+  const count = end - i + 1;
+  if (max <= 0 || count <= max) return end;
+  const cut = i + Math.ceil(count / Math.ceil(count / max)) - 1;
+  for (const k of [cut, cut - 1, cut + 1, cut - 2, cut + 2]) {
+    if (k > i && k < end && k - i < max && words[k].clauseEnd) return k;
+  }
+  return cut;
+}
+
 /** Last word (inclusive) of the unit that starts at word `i`. */
 export function unitEnd(words: WordInfo[], i: number, mode: Mode, o: UnitOptions): number {
   const last = words.length - 1;
@@ -71,7 +87,7 @@ export function unitEnd(words: WordInfo[], i: number, mode: Mode, o: UnitOptions
     case "line":
     default: {
       const end = o.lineEnd(i);
-      return Math.min(Math.max(end, i), last);
+      return partOfLine(words, i, Math.min(Math.max(end, i), last), o.maxLine);
     }
   }
 }

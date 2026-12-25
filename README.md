@@ -14,7 +14,7 @@ reading view and the controls appear at the bottom.
 | Back or forward one sentence | Left and right arrow keys, or the buttons beside play |
 | Jump somewhere | Click any word |
 | Speed | `+` and `-`, or the slider (words per minute) |
-| What the highlight covers | The button that says Line: a line, words (1 to 3), a phrase or a sentence |
+| What the highlight covers | The drop-down that says Line: 1 to 3 words, a phrase, a line or a sentence. Lines of more than 12 words are taken in parts |
 | Stop | Esc, or the x |
 
 It waits a little longer at commas, full stops, paragraphs and headings, and rests on pictures and equations. The settings

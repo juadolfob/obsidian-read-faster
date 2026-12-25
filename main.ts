@@ -76,6 +76,17 @@ export default class ReadFasterPlugin extends Plugin implements Host {
     this.saveTimer = window.setTimeout(() => void this.saveData(this.settings), 600);
   }
 
+  /** Opening a settings tab is not in Obsidian's documented API, though many plugins do it: without it, say where to look. */
+  openSettings() {
+    const setting = (this.app as App & { setting?: { open(): void; openTabById(id: string): void } }).setting;
+    if (!setting) {
+      new Notice("Settings, community plugins, Read Faster.");
+      return;
+    }
+    setting.open();
+    setting.openTabById(this.manifest.id);
+  }
+
   ended(session: PaceSession) {
     if (this.session === session) this.session = null;
   }
@@ -184,6 +195,7 @@ class PaceSettingTab extends PluginSettingTab {
         },
       },
       { name: "Words at a time", desc: "When the highlight covers words: 1 to 3.", draw: slider(1, 3, 1, () => s.wordCount, (v) => { s.wordCount = v; }) },
+      { name: "Most words of a line at once", desc: "When the highlight covers a line: a longer line is taken in even parts. 0 means no limit.", draw: slider(0, 24, 1, () => s.maxLine, (v) => { s.maxLine = v; }) },
       { name: "Ramp up", desc: "Start each run slower and reach full speed over about 24 words.", draw: toggle(() => s.rampUp, (v) => { s.rampUp = v; }) },
       { name: "Resting height", desc: "Where the highlight stays on the screen while the text scrolls. 0 is the top, 100 the bottom.", draw: slider(10, 80, 5, () => Math.round(s.anchor * 100), (v) => { s.anchor = v / 100; }) },
       { name: "Stop on pictures and equations", desc: "The highlight rests on each one for a few seconds.", draw: toggle(() => s.stopOnObjects, (v) => { s.stopOnObjects = v; }) },
