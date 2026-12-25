@@ -1,0 +1,10 @@
+{
+  "id": "read-faster",
+  "name": "Read Faster",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "A moving highlight that sets your reading pace, over your notes and over books opened with EPUB File Reader.",
+  "author": "juadolfob",
+  "authorUrl": "https://github.com/juadolfob",
+  "isDesktopOnly": false
+}

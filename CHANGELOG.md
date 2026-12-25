@@ -1,0 +1,12 @@
+# Changelog
+
+What changed in each release. Newest first.
+
+## 0.1.0 (2026-12-25)
+
+First release.
+
+- A highlight that moves over a note at your speed: a line, a few words, a phrase or a sentence at a time.
+- Works on books opened with EPUB File Reader (0.3.0 or later), turning pages and going on to the next chapter.
+- Longer pauses at commas, full stops, paragraphs and headings, and stops on pictures and equations.
+- Touch controls on phones, and the screen stays awake while the highlight moves.

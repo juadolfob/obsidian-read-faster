@@ -1,0 +1,70 @@
+/* Read Faster */
+.rf-pacing { position: relative; -webkit-tap-highlight-color: transparent; }
+.rf-pacing .markdown-preview-sizer.markdown-preview-sizer { padding-bottom: var(--rf-room, 60vh) !important; }
+.rf-overlay { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 4; }
+.rf-box { position: absolute; left: 0; top: 0; border-radius: 4px; pointer-events: none;
+  background: var(--text-highlight-bg, rgba(255, 208, 0, 0.4));
+  box-shadow: 0 0 0 1px var(--text-highlight-bg, rgba(255, 208, 0, 0.4));
+  transition: transform 90ms ease-out, width 90ms ease-out, height 90ms ease-out; }
+.rf-box.rf-hidden { display: none; }
+
+/* Controls: slim on a computer, big at the bottom on a phone */
+.rf-host { position: relative; }
+.rf-bar { position: absolute; left: 0; right: 0; bottom: var(--rf-lift, 0px); z-index: 30; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px;
+  padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px)); padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px));
+  background: var(--background-secondary); border-top: 1px solid var(--background-modifier-border); box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.12); user-select: none; -webkit-user-select: none; }
+.rf-progress { position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: transparent; }
+.rf-progress-fill { height: 100%; width: 0; background: var(--interactive-accent); }
+.rf-main { display: flex; align-items: center; gap: 6px; order: 1; }
+.rf-speed { display: flex; align-items: center; gap: 6px; flex: 1 1 180px; order: 2; min-width: 140px; }
+.rf-info { display: flex; align-items: center; gap: 8px; order: 3; margin-left: auto; font-size: var(--font-ui-small); color: var(--text-muted); }
+.rf-wpm { font-weight: 600; color: var(--text-normal); font-variant-numeric: tabular-nums; min-width: 6ch; text-align: right; }
+.rf-slider { flex: 1; min-width: 0; margin: 0; }
+.rf-bar .rf-btn { display: inline-flex; background: var(--background-modifier-hover); color: var(--text-normal); border: 0; align-items: center; justify-content: center; min-width: 34px; height: 34px; padding: 0 8px; box-shadow: none; }
+.rf-btn svg { width: 18px; height: 18px; }
+.rf-bar .rf-play { background: var(--interactive-accent); color: var(--text-on-accent); min-width: 44px; }
+.rf-mode { font-size: var(--font-ui-smaller); }
+.rf-bar .rf-close, .rf-bar .rf-mode { background: transparent; }
+
+/* In a book the controls have a strip of their own under the page */
+.rf-bar.rf-docked { position: relative; bottom: auto; box-shadow: none; }
+.rf-docked .rf-slider { max-width: 420px; }
+
+body.is-mobile .rf-bar { flex-direction: column; align-items: stretch; gap: 10px; padding-top: 12px; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+body.is-mobile .rf-info { order: 1; margin-left: 0; justify-content: space-between; font-size: var(--font-ui-medium); }
+body.is-mobile .rf-wpm { order: 0; text-align: left; font-size: var(--font-ui-large); }
+body.is-mobile .rf-left { margin-right: auto; }
+body.is-mobile .rf-speed { order: 2; flex: none; gap: 10px; }
+body.is-mobile .rf-main { order: 3; justify-content: center; gap: 18px; }
+body.is-mobile .rf-bar .rf-btn { min-width: 52px; height: 52px; border-radius: 26px; }
+body.is-mobile .rf-btn svg { width: 24px; height: 24px; }
+body.is-mobile .rf-bar .rf-play { min-width: 84px; height: 64px; border-radius: 32px; }
+body.is-mobile .rf-play svg { width: 30px; height: 30px; }
+body.is-mobile .rf-step { min-width: 48px; height: 48px; }
+body.is-mobile .rf-mode, body.is-mobile .rf-close { min-width: 48px; height: 44px; font-size: var(--font-ui-small); }
+body.is-mobile .rf-slider { height: 36px; }
+body.is-mobile .rf-slider::-webkit-slider-thumb { width: 28px; height: 28px; }
+
+/* A phone turned sideways: one slim row, so the bar does not cover half the page */
+@media (max-height: 520px) {
+  body.is-mobile .rf-bar { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding-top: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
+  body.is-mobile .rf-main { order: 1; gap: 10px; }
+  body.is-mobile .rf-speed { order: 2; flex: 1 1 200px; gap: 8px; }
+  body.is-mobile .rf-info { order: 3; margin-left: auto; font-size: var(--font-ui-small); gap: 8px; }
+  body.is-mobile .rf-wpm { font-size: var(--font-ui-medium); }
+  body.is-mobile .rf-bar .rf-btn { min-width: 44px; height: 44px; border-radius: 22px; }
+  body.is-mobile .rf-bar .rf-play { min-width: 64px; height: 48px; border-radius: 24px; }
+  body.is-mobile .rf-bar .rf-step { min-width: 40px; height: 40px; }
+  body.is-mobile .rf-slider { height: 28px; }
+}
+
+/* In a book on a phone: one slim row, so most of the screen stays page */
+body.is-mobile .rf-bar.rf-docked { flex-flow: row nowrap; align-items: center; gap: 4px; padding: 6px 8px; }
+body.is-mobile .rf-docked .rf-main { order: 1; gap: 2px; }
+body.is-mobile .rf-docked .rf-speed { order: 2; flex: none; min-width: 0; gap: 0; margin-left: auto; }
+body.is-mobile .rf-docked .rf-slider, body.is-mobile .rf-docked .rf-left { display: none; }
+body.is-mobile .rf-docked .rf-info { order: 3; flex: none; gap: 0; margin-left: 0; font-size: var(--font-ui-small); }
+body.is-mobile .rf-docked .rf-wpm { font-size: var(--font-ui-small); min-width: 0; white-space: nowrap; }
+body.is-mobile .rf-bar.rf-docked .rf-btn { min-width: 40px; height: 44px; padding: 0 6px; border-radius: 22px; }
+body.is-mobile .rf-bar.rf-docked .rf-play { min-width: 56px; }
+body.is-mobile .rf-docked .rf-btn svg { width: 20px; height: 20px; }
