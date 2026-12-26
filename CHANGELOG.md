@@ -2,6 +2,11 @@
 
 What changed in each release. Newest first.
 
+## 0.2.2 (2026-12-25)
+
+- In a book on a narrow phone, the stop button is no longer cut off.
+- In a book's three-dot menu, **Read faster** is at the top, next to the book's own options.
+
 ## 0.2.1 (2026-12-25)
 
 - Tapping a word finds it the same way on every device, without an outdated browser feature.

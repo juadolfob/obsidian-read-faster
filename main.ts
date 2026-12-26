@@ -37,7 +37,8 @@ export default class ReadFasterPlugin extends Plugin implements Host {
       this.app.workspace.on("file-menu", (menu, file) => {
         const note = file.path.endsWith(".md"), book = !note && !!portOf(this.app.workspace.getActiveViewOfType(ItemView));
         if ((note || book) && this.app.workspace.getActiveFile()?.path === file.path) {
-          menu.addItem((i) => i.setSection("pane").setTitle("Read faster").setIcon("gauge").onClick(() => void this.pace()));
+          // In a book: next to the reader's own options, at the top.
+          menu.addItem((i) => i.setSection(book ? "title" : "pane").setTitle("Read faster").setIcon("gauge").onClick(() => void this.pace()));
         }
       }),
     );

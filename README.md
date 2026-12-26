@@ -23,7 +23,7 @@ have a gentle start, the height the highlight rests at, and more.
 ## Books
 
 With [EPUB File Reader](https://github.com/juadolfob/obsidian-epub-reader) (0.3.0 or later) installed, the gauge button
-is also in the book's top bar. The highlight turns the pages and goes on to the next chapter by itself. If you turn a page
+is also in the bar under the page. The highlight turns the pages and goes on to the next chapter by itself. If you turn a page
 or jump elsewhere, it goes on from there, and it pauses when you open a footnote or a link.
 
 ## On a phone

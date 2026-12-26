@@ -76,3 +76,10 @@ body.is-mobile .rf-docked .rf-mode-text, body.is-mobile .rf-docked .rf-mode-arro
 body.is-mobile .rf-bar.rf-docked .rf-btn { min-width: 40px; height: 44px; padding: 0 6px; border-radius: 22px; }
 body.is-mobile .rf-bar.rf-docked .rf-play { min-width: 56px; }
 body.is-mobile .rf-docked .rf-btn svg { width: 20px; height: 20px; }
+
+/* Narrow phones: everything a little closer, so the last button (stop) still fits */
+@media (max-width: 400px) {
+  body.is-mobile .rf-bar.rf-docked { gap: 2px; padding: 6px 4px; }
+  body.is-mobile .rf-bar.rf-docked .rf-btn { min-width: 36px; padding: 0 4px; }
+  body.is-mobile .rf-bar.rf-docked .rf-play { min-width: 48px; }
+}
