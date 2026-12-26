@@ -27,7 +27,7 @@ export default class ReadFasterPlugin extends Plugin implements Host {
     this.addCommand({ id: "slower", name: "Pace slower (-20 wpm)", callback: () => this.session?.setWpm(this.settings.wpm - 20) });
     this.addCommand({
       id: "check",
-      name: "Check that Read Faster is running",
+      name: "Check that the plugin is running",
       callback: () => new Notice(`Read Faster is running on ${Platform.isMobile ? "mobile" : "desktop"}.`),
     });
 

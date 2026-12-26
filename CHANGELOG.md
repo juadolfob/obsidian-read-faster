@@ -2,6 +2,11 @@
 
 What changed in each release. Newest first.
 
+## 0.2.1 (2026-12-25)
+
+- Tapping a word finds it the same way on every device, without an outdated browser feature.
+- Fixed the notes from the plugin store review.
+
 ## 0.2.0 (2026-12-25)
 
 - A drop-down shows what the highlight covers and lets you choose: 1 to 3 words, a phrase, a line or a sentence.

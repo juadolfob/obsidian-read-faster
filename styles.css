@@ -1,6 +1,6 @@
 /* Read Faster */
 .rf-pacing { position: relative; -webkit-tap-highlight-color: transparent; }
-.rf-pacing .markdown-preview-sizer.markdown-preview-sizer { padding-bottom: var(--rf-room, 60vh) !important; }
+.rf-pacing::after { content: ""; display: block; height: var(--rf-room, 0px); }
 .rf-overlay { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 4; }
 .rf-box { position: absolute; left: 0; top: 0; border-radius: 4px; pointer-events: none;
   background: var(--text-highlight-bg, rgba(255, 208, 0, 0.4));

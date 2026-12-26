@@ -106,41 +106,37 @@ export class WordMap {
     return piece ? wordAtOffset(piece.portions, offset) : -1;
   }
 
-  /** The word under a point on screen, or -1. */
+  /**
+   * The word under a point on screen, or -1. Found from where the words are drawn, so it works the same everywhere. A tap
+   * just beside a word counts; a tap in empty space (after a short line, between paragraphs) does not.
+   */
   indexAtPoint(x: number, y: number): number {
-    const doc = this.doc as Document & { caretPositionFromPoint?: (x: number, y: number) => { offsetNode: Node; offset: number } | null };
-    let node: Node | null = null;
-    let offset = 0;
-    if (doc.caretRangeFromPoint) {
-      const r = doc.caretRangeFromPoint(x, y);
-      if (r) {
-        node = r.startContainer;
-        offset = r.startOffset;
-      }
-    } else if (doc.caretPositionFromPoint) {
-      const p = doc.caretPositionFromPoint(x, y);
-      if (p) {
-        node = p.offsetNode;
-        offset = p.offset;
-      }
-    }
-    if (node) {
-      const i = this.indexForPlace(node, offset);
-      if (i >= 0 && this.nearWord(i, x, y)) return i;
-    }
-    const el = doc.elementFromPoint(x, y);
-    const obj = el?.closest(OBJECT_SELECTOR);
+    const el = this.doc.elementFromPoint(x, y);
+    if (!el) return -1;
+    const obj = el.closest(OBJECT_SELECTOR);
     if (obj && this.objectEls.has(obj)) return this.objectEls.get(obj) as number;
-    return -1;
-  }
 
-  /** A tap far from the word the browser picked (empty space beside a short line) is not a tap on that word. */
-  private nearWord(i: number, x: number, y: number): boolean {
-    const r = this.rangeAt(i).getClientRects();
-    for (const b of Array.from(r)) {
-      if (y >= b.top - 6 && y <= b.bottom + 6 && x >= b.left - 12 && x <= b.right + 12) return true;
+    const away = (b: DOMRect) => {
+      const dx = Math.max(b.left - x, 0, x - b.right), dy = Math.max(b.top - y, 0, y - b.bottom);
+      return dx <= 12 && dy <= 6 ? dx + dy : Infinity;
+    };
+    let best = -1, distance = Infinity;
+    const text = this.doc.createRange();
+    const walk = this.doc.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      const piece = this.pieces.get(n);
+      if (!piece) continue;
+      text.selectNodeContents(n);
+      if (away(text.getBoundingClientRect()) === Infinity) continue;
+      for (const i of piece.words) {
+        for (const b of Array.from(this.rangeAt(i).getClientRects())) {
+          const d = away(b);
+          if (d < distance) { distance = d; best = i; }
+        }
+        if (distance === 0) return best;
+      }
     }
-    return false;
+    return best;
   }
 
   /** Add one run of text. */

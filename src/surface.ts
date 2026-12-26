@@ -125,7 +125,9 @@ export class NoteSurface implements Surface {
     controls.el.style.setProperty("--rf-lift", `${lift}px`);
     // The height of the page that the control bar does not cover.
     this.room = Math.max(120, this.scroller.clientHeight - controls.el.offsetHeight - lift);
-    this.scroller.style.setProperty("--rf-room", `${Math.round(this.scroller.clientHeight - this.room * anchor)}px`);
+    // Obsidian already leaves some space under a note: add what is missing.
+    const has = this.sizer ? parseFloat(getComputedStyle(this.sizer).paddingBottom) || 0 : 0;
+    this.scroller.style.setProperty("--rf-room", `${Math.max(0, Math.round(this.scroller.clientHeight - this.room * anchor - has))}px`);
   }
 
   next() { return Promise.resolve(false); }

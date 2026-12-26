@@ -93,7 +93,7 @@ export function endsSentence(text: string, next: string | undefined): boolean {
 }
 
 function stripOpeners(text: string): string {
-  return text.replace(/^["'“‘«‹(\[{*_`~]+/, "");
+  return text.replace(/^["'“‘«‹([{*_`~]+/, "");
 }
 
 export function endsClause(text: string): boolean {
